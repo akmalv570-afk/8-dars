@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="container w-[50%] mx-auto">
+
+        <div class="hero flex items-center justify-center flex-col mb-6">
+            <h1 class="text-4xl text-center py-6 pb-2">
+                Expense Tracker
+            </h1>
+            <p class="text-center">Add your expenses here</p>
+        </div>
+
+        <div class="sum p-6 bg-white border border-gray-200 rounded-lg shadow-sm  dark:border-gray-700">
+            
+            <div class="titles text-gray-400 text-sm flex justify-between mb-2">
+                <p>Jami xarajatlar</p>
+                <p>Jami soni</p>
+            </div>
+
+            <div class="amounts text-black text-3xl flex justify-between font-bold">
+                <p>{{jami_miqdor}}</p>
+                <p>{{jami_soni}}</p>
+            </div>
+
+        </div>
+
+            <form action="{%url 'create_expense'%}" method = 'post' >
+                {% csrf_token %}
+                <div class="mt-4 add-screen p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray dark:border-gray-700">
+                    <div>
+                        <label for="" class = "text-md font-bold">Description</label>
+                        <input name = 'description' placeholder = "description..." type="text" class = "mt-2 bg-white border border-gray-700 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400">
+                    </div>
+                    <div class="flex gap-4 mt-4">
+                    <div class="w-full">
+                        <label for="" class = "text-md font-bold">Amount</label>
+                        <input name='amount' placeholder = "amount..." type="number" class = "mt-2 bg-white border border-gray-700 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400">
+                    </div>
+                    <div class="w-full">
+                        <label for="" class="text-md font-bold">Category</label>
+                        <select name = "category" class="mt-2 bg-white border border-gray-700 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 placeholder-gray-400">
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                        </select>
+
+                    </div>
+                </div>
+            <button type="submit" class="w-full mt-8 cursor-pointer  text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-1 dark:bg-gray-800 dark:hover:bg-gray-700 dark:focus:ring-gray-700 dark:border-gray-700">Xarajat qo'shish</button>
+
+            </form>
+        </div> 
+        {% for expense in expenses %}
+               <div class="flex items-center justify-between sum mt-8 mb-10 p-6 bg-white border border-gray-200 rounded-lg shadow-sm  dark:border-gray-700">
+                    <div>
+                        <div class = "flex gap-2 items-center">
+                            <h3 class = "font-bold">{{expense.description}}</h3>
+                            <p class = "bg-gray-100 text-gray-500 py-1  px-2  text-sm rounded-xl">{{expense.category}}</p>
+                        </div>
+                        <p class = "text-sm text-gray-500 mt-1">{{expense.created_at}}</p>
+                    </div>
+                    <div>
+                        <div class ="flex items-center gap-2">
+                            <h3 class = "font-bold text-2xl">${{expense.amount}}</h3>
+                            <form action="{%url 'delete_expense' expense.id %}" method = 'post'>
+                                {% csrf_token %}
+                                    <button type = 'submit' class="text-red-600 hover:text-red-800 font-semibold text-sm">🗑️</button>
+                            </form>
+                        </div>
+                    </div>
+                </div> 
+        {% endfor %}
+
+    </div>
+{% endblock content %}
